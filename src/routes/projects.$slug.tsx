@@ -8,6 +8,7 @@ import { MethodIllustration, type Method } from "@/components/site/MethodIllustr
 import { METHOD_CAPTION, METHOD_CAPTION_CS } from "@/data/method-captions";
 import { useContent } from "@/data/useContent";
 import { useLang } from "@/lib/i18n";
+import { placeWithinRegion } from "@/lib/utils";
 import { ProjectCover } from "@/components/site/ProjectCover";
 
 import type { TopicValue } from "@/components/site/InquiryForm";
@@ -104,7 +105,8 @@ function ProjectPage() {
       <div className="mt-8 grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <p className="font-mono text-[11px] tracking-[0.25em] text-cyan/80">
-            {regionLabel(p.region).toUpperCase()} · {p.location.toUpperCase()}
+            {regionLabel(p.region).toUpperCase()} ·{" "}
+            {placeWithinRegion(p.location, regionLabel(p.region)).toUpperCase()}
           </p>
           <h1 className="mt-5 text-[40px] leading-[1.04] font-light tracking-tight text-balance md:text-[52px]">
             {p.title}
